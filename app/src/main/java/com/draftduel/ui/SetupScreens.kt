@@ -38,8 +38,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.draftduel.data.Db
 import com.draftduel.data.Player
+import com.draftduel.data.Store
 import com.draftduel.game.Game
 import com.draftduel.game.Mode
 import com.draftduel.game.Scr
@@ -54,6 +57,7 @@ import java.util.Locale
 fun HomeScreen() {
     val lv = 1 + Game.matches / 3
     val prog = (Game.matches % 3) / 3f
+    var tutorial by remember { mutableStateOf(!Store.tutorialSeen()) }
     Screen("home") {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -159,6 +163,55 @@ fun HomeScreen() {
             "Local 2-player • spin a team, place your XI, win the duel.",
             style = T.tiny, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
         )
+    }
+    if (tutorial) {
+        TutorialOverlay {
+            tutorial = false
+            Store.markTutorialSeen()
+        }
+    }
+}
+
+@Composable
+fun TutorialOverlay(onDone: () -> Unit) {
+    var step by remember { mutableStateOf(0) }
+    val pages = listOf(
+        Triple("🎰", "SPIN & DRAFT", "Spin the TEAM and ERA reels. Pick a player, then tap a glowing slot on the pitch to place him."),
+        Triple("🧠", "PLAY SMART", "Every mode changes the rules — salary cap, chemistry links, blind picks, speed rounds, legends and more."),
+        Triple("🏆", "DUEL & WIN", "Simulate the match, survive penalties, earn coins, unlock achievements and climb your head-to-head record.")
+    )
+    Dialog(onDismissRequest = {}, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(
+            Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.72f)).padding(26.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Glass(Modifier.fillMaxWidth()) {
+                Text("HOW TO PLAY", style = T.sub)
+                Spacer(Modifier.height(6.dp))
+                Text(pages[step].first, fontSize = 42.sp)
+                Text(pages[step].second, style = T.title.copy(fontSize = 24.sp, color = C.gold))
+                Spacer(Modifier.height(4.dp))
+                Text(pages[step].third, style = T.body.copy(fontSize = 14.sp))
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    pages.indices.forEach { i ->
+                        Box(
+                            Modifier.padding(3.dp).size(if (i == step) 9.dp else 6.dp)
+                                .clip(CircleShape).background(if (i == step) C.gold else C.line)
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GhostBtn("Skip", { onDone() }, Modifier.weight(1f))
+                    DdBtn(
+                        if (step == pages.lastIndex) "LET'S GO" else "NEXT",
+                        { if (step == pages.lastIndex) onDone() else step++ },
+                        Modifier.weight(1f)
+                    )
+                }
+            }
+        }
     }
 }
 

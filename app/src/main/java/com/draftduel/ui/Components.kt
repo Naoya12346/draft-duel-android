@@ -140,6 +140,7 @@ fun DdBtn(
                 enabled = enabled
             ) {
                 if (Game.settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                Sfx.click()
                 onClick()
             }
             .padding(vertical = paddingV, horizontal = 16.dp),
@@ -350,12 +351,18 @@ fun PlayerCard(
 ) {
     val cols = tierColors(p.ovr)
     val stats = remember(p.id) { Db.stats(p) }
+    val shape = when (Game.settings.skin) {
+        1 -> RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
+        2 -> RoundedCornerShape(4.dp)
+        3 -> RoundedCornerShape(10.dp)
+        else -> R16
+    }
     Column(
         modifier
             .width(width)
-            .clip(R16)
+            .clip(shape)
             .background(Brush.verticalGradient(cols))
-            .border(1.dp, Color.White.copy(alpha = 0.25f), R16)
+            .border(1.dp, Color.White.copy(alpha = 0.25f), shape)
             .padding(8.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

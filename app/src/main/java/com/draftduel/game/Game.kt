@@ -561,13 +561,11 @@ object Game {
             )
         )
         while (history.size > 40) history.removeAt(history.lastIndex)
-        if (dailyActive && w >= 0) {
+        if (dailyActive && w >= 0 && !dailyDone) {
             coins += 50
-            if (!dailyDone) {
-                dailyDone = true
-                dailyStreak += 1
-                Store.saveDaily(today(), dailyStreak)
-            }
+            dailyDone = true
+            dailyStreak += 1
+            Store.saveDaily(today(), dailyStreak)
         }
         if (mode == Mode.BO3 && w >= 0) seriesWins[w] = seriesWins[w] + 1
         checkAchievements(w)

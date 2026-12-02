@@ -267,8 +267,9 @@ fun ResultScreen() {
                         Text(" OVR", style = T.tag.copy(fontSize = 8.sp))
                     }
                     Text("${Game.lineups[t].count { it != null }}/11 • ${Game.formations[t]}", style = T.tag.copy(fontSize = 8.sp))
-                    if (Game.mode == Mode.CHEM) Text("CHEM ${Game.chem(t)}", style = T.tag.copy(fontSize = 8.sp, color = C.blue))
-                    if (Game.mode == Mode.SALARY) Text("€${Game.spent[t]}M", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
+                    if (Game.mode == Mode.CHEM) Text("CHEM ${Game.chem(t)}/10 • bonus +${(Game.chem(t) * 0.6).toInt()}", style = T.tag.copy(fontSize = 8.sp, color = C.blue))
+                    if (Game.mode == Mode.LEGENDS && t == 1) Text("+4 LEGENDS HANDICAP", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
+                    if (Game.mode == Mode.SALARY) Text("€${Game.spent[t]}M spent • €${Game.budget[t] - Game.spent[t]}M left", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
                 }
             }
         }

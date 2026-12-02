@@ -157,6 +157,12 @@ object Store {
         put("custom", arr.toString())
     }
 
+    fun tutorialSeen(): Boolean = get("tutorial", "0") == "1"
+
+    fun markTutorialSeen() {
+        put("tutorial", "1")
+    }
+
     fun resetAll() {
         sp.edit().clear().apply()
     }

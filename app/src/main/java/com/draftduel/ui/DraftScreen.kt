@@ -64,6 +64,14 @@ fun DraftScreen() {
             "ROUND ${Game.round} / 11 • ${Game.mode.title}",
             style = T.sub, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
         )
+        if (Game.mode == Mode.MYSTERY && Game.mysteryTwist.isNotBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "🎲 ${Game.mysteryTwist}",
+                style = T.tag.copy(color = C.gold),
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
+            )
+        }
 
         if (Game.mode == Mode.SPEED && Game.pack != null) {
             Spacer(Modifier.height(6.dp))

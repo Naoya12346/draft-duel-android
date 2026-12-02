@@ -197,7 +197,10 @@ fun AuctionScreen() {
                     if (lot.mystery) Pill("MYSTERY", bg = C.blue2.copy(alpha = 0.3f), fg = C.blue)
                 }
                 Spacer(Modifier.height(2.dp))
-                Text("${lot.p.teamName} ${lot.p.year}", style = T.tag, textAlign = TextAlign.Center)
+                Text(
+                    if (lot.mystery) "??? • ???" else "${lot.p.teamName} ${lot.p.year}",
+                    style = T.tag, textAlign = TextAlign.Center
+                )
             }
         }
 
