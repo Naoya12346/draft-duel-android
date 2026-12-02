@@ -86,9 +86,9 @@ fun AucSetupScreen() {
         Glass(Modifier.fillMaxWidth()) {
             SectionTitle("Budget per player")
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Stepper("−") { Auc.setBudget(Auc.budget - 10) }
+                Stepper("−") { Auc.setBudgetValue(Auc.budget - 10) }
                 Text(Db.eur(Auc.budget), style = T.hero.copy(fontSize = 30.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                Stepper("+") { Auc.setBudget(Auc.budget + 10) }
+                Stepper("+") { Auc.setBudgetValue(Auc.budget + 10) }
             }
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -96,7 +96,7 @@ fun AucSetupScreen() {
                     Box(
                         Modifier.weight(1f).clip(CircleShape)
                             .background(if (Auc.budget == v) C.gold else C.panel2)
-                            .clickable { Auc.setBudget(v) }
+                            .clickable { Auc.setBudgetValue(v) }
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {

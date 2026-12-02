@@ -121,7 +121,7 @@ object Auc {
         setup = m
     }
 
-    fun setBudget(v: Int) {
+    fun setBudgetValue(v: Int) {
         budget = v.coerceIn(50, 1000)
     }
 
