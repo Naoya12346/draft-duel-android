@@ -1,9 +1,5 @@
 package com.draftduel.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -22,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,92 +26,116 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.draftduel.data.Db
-import com.draftduel.game.Auc
 import com.draftduel.game.Game
 import com.draftduel.game.Match
 import com.draftduel.game.Mode
 
-/* ----------------------------------------------------------------- MATCH */
+/* ===================================================================== */
+/*                                 MATCH                                 */
+/* ===================================================================== */
 
 @Composable
 fun MatchScreen() {
     val s0 by animateIntAsState(Match.score[0], tween(280), label = "score0")
     val s1 by animateIntAsState(Match.score[1], tween(280), label = "score1")
-    Screen("draft") {
-        TopBar("Match Day", onBack = { Game.home() })
-        Text(
-            Game.mode.title, style = T.sub,
-            modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
-        )
 
-        Spacer(Modifier.height(8.dp))
+    DdPage("draft") {
+        Header(
+            if (Match.penActive) "PENALTY SHOOTOUT" else "MATCH DAY",
+            Game.mode.title,
+            onBack = { Game.home() }
+        )
+        Spacer(Modifier.height(4.dp))
+
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(Game.names[0], style = T.bodyBold.copy(fontSize = 12.sp, color = C.p1), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("$s0", style = T.hero.copy(fontSize = 46.sp))
-                Text(Game.formations[0], style = T.tag.copy(fontSize = 8.sp))
+                Text(
+                    Game.names[0],
+                    style = T.big.copy(fontSize = 16.sp),
+                    color = C.p1,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(Game.formations[0], style = T.tag.copy(fontSize = 8.sp), color = C.dim)
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${Match.minute}'", style = T.title.copy(fontSize = 22.sp, color = C.gold))
-                Text("VS", style = T.tag.copy(fontSize = 9.sp))
-                if (Match.penActive) {
-                    Text(
-                        "${Match.penScore[0]} - ${Match.penScore[1]} pens",
-                        style = T.tag.copy(fontSize = 8.sp, color = C.gold)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("$s0", style = T.hero.copy(fontSize = 50.sp), color = C.p1)
+                    Text(" - ", style = T.hero.copy(fontSize = 38.sp), color = C.muted)
+                    Text("$s1", style = T.hero.copy(fontSize = 50.sp), color = C.p2)
                 }
+                Text(
+                    if (Match.penActive) "PENS ${Match.penScore[0]} - ${Match.penScore[1]}"
+                    else "${Match.minute}'",
+                    style = T.btn.copy(fontSize = 12.sp),
+                    color = if (Match.penActive) C.gold else C.muted
+                )
             }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(Game.names[1], style = T.bodyBold.copy(fontSize = 12.sp, color = C.p2), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("$s1", style = T.hero.copy(fontSize = 46.sp))
-                Text(Game.formations[1], style = T.tag.copy(fontSize = 8.sp))
+                Text(
+                    Game.names[1],
+                    style = T.big.copy(fontSize = 16.sp),
+                    color = C.p2,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(Game.formations[1], style = T.tag.copy(fontSize = 8.sp), color = C.dim)
             }
         }
 
-        Spacer(Modifier.height(6.dp))
-        ProgressBar(Match.minute / 90f, color = C.gold, height = 6.dp)
+        Spacer(Modifier.height(7.dp))
+        ProgressBar(
+            if (Match.penActive) 1f else Match.minute / 90f,
+            color = C.gold,
+            height = 6.dp
+        )
         Row(Modifier.fillMaxWidth()) {
-            Text("0'", style = T.tag.copy(fontSize = 8.sp))
+            Text("0'", style = T.tag.copy(fontSize = 7.sp), color = C.dim)
             Spacer(Modifier.weight(1f))
-            Text("90'", style = T.tag.copy(fontSize = 8.sp))
+            Text("90'", style = T.tag.copy(fontSize = 7.sp), color = C.dim)
         }
+        Spacer(Modifier.height(10.dp))
 
-        Spacer(Modifier.height(12.dp))
         if (Match.penActive) {
             ShootoutPanel()
         } else {
-            PossessionBar()
-            Spacer(Modifier.height(10.dp))
             Glass(Modifier.fillMaxWidth()) {
-                SectionTitle("Match stats")
-                StatCompare("Shots", Match.shots[0], Match.shots[1])
-                StatCompare("On target", Match.onTarget[0], Match.onTarget[1])
-                Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(Match.xgText(0), style = T.bodyBold.copy(fontSize = 12.sp, color = C.p1), modifier = Modifier.width(46.dp))
-                    Text("EXPECTED GOALS (xG)", style = T.tag, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                    Text(Match.xgText(1), style = T.bodyBold.copy(fontSize = 12.sp, color = C.p2), modifier = Modifier.width(46.dp), textAlign = TextAlign.End)
-                }
-                StatCompare("Corners", Match.corners[0], Match.corners[1])
-                StatCompare("Fouls", Match.fouls[0], Match.fouls[1])
+                SectionTitle("POSSESSION")
+                PossessionBar()
+                Spacer(Modifier.height(8.dp))
+                StatCompare("SHOTS", Match.shots[0], Match.shots[1])
+                StatCompare("ON TARGET", Match.onTarget[0], Match.onTarget[1])
+                StatCompare("xG", Match.xgText(0), Match.xgText(1))
+                StatCompare("CORNERS", Match.corners[0], Match.corners[1])
+                StatCompare("FOULS", Match.fouls[0], Match.fouls[1])
             }
-
             Spacer(Modifier.height(10.dp))
             Glass(Modifier.fillMaxWidth()) {
-                SectionTitle("Live commentary")
-                if (Match.events.isEmpty()) Text("Kick off!", style = T.tiny)
-                Match.events.take(24).forEach { e ->
+                SectionTitle("LIVE COMMENTARY")
+                if (Match.events.isEmpty()) {
+                    Text("Kick off!", style = T.tiny.copy(fontSize = 10.sp), color = C.dim)
+                }
+                Match.events.take(12).forEach { e ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${e.min}'", style = T.tag.copy(fontSize = 9.sp, color = C.gold), modifier = Modifier.width(28.dp))
                         Text(
-                            e.txt, style = T.body.copy(fontSize = 12.sp, color = if (e.t == 0) C.text else C.text),
+                            "${e.min}'",
+                            style = T.tag.copy(fontSize = 8.sp),
+                            color = if (e.t == 0) C.p1 else C.p2,
+                            modifier = Modifier.width(26.dp)
+                        )
+                        Text(
+                            e.txt,
+                            style = T.body.copy(fontSize = 12.sp),
+                            color = C.text2,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -127,226 +148,347 @@ fun MatchScreen() {
             if (Match.penActive) "SIMULATE SHOOTOUT" else "SKIP TO FULL TIME",
             { Match.skip() },
             Modifier.fillMaxWidth(),
-            bg = C.panel2, fg = C.text, fontSize = 15.sp
+            kind = BtnKind.GHOST,
+            height = 46.dp,
+            fontSize = 14.sp
         )
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(10.dp))
+        GhostBtn("EXIT TO HOME", { Game.home() }, Modifier.fillMaxWidth(), fontSize = 11.sp)
+        Spacer(Modifier.height(18.dp))
     }
 }
 
 @Composable
 private fun PossessionBar() {
-    val a = Match.possession[0]
+    val a = Match.possession[0].coerceIn(0, 100)
     Row(
-        Modifier.fillMaxWidth().height(22.dp).clip(CircleShape).background(C.panel2),
+        Modifier.fillMaxWidth().height(20.dp).clip(CircleShape).background(C.bg2),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            Modifier.weight(a.toFloat()).fillMaxWidth().height(22.dp).background(C.p1.copy(alpha = 0.7f)),
+            Modifier.weight(a.toFloat().coerceAtLeast(.01f)).height(20.dp)
+                .background(C.p1.copy(alpha = .72f)),
             contentAlignment = Alignment.Center
-        ) { Text("$a%", style = T.tag.copy(fontSize = 8.sp, color = Color.Black)) }
+        ) { Text("$a%", style = T.tag.copy(fontSize = 7.sp), color = Color.Black) }
         Box(
-            Modifier.weight((100 - a).toFloat()).fillMaxWidth().height(22.dp).background(C.p2.copy(alpha = 0.7f)),
+            Modifier.weight((100 - a).toFloat().coerceAtLeast(.01f)).height(20.dp)
+                .background(C.p2.copy(alpha = .72f)),
             contentAlignment = Alignment.Center
-        ) { Text("${100 - a}%", style = T.tag.copy(fontSize = 8.sp)) }
+        ) { Text("${100 - a}%", style = T.tag.copy(fontSize = 7.sp), color = Color.Black) }
     }
 }
 
 @Composable
 private fun StatCompare(label: String, a: Int, b: Int) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("$a", style = T.bodyBold.copy(fontSize = 12.sp, color = C.p1), modifier = Modifier.width(46.dp))
-        Text(label.uppercase(), style = T.tag, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-        Text("$b", style = T.bodyBold.copy(fontSize = 12.sp, color = C.p2), modifier = Modifier.width(46.dp), textAlign = TextAlign.End)
+    StatCompare(label, "$a", "$b")
+}
+
+@Composable
+private fun StatCompare(label: String, a: String, b: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(a, style = T.bodyBold.copy(fontSize = 12.sp), color = C.p1, modifier = Modifier.width(42.dp))
+        Text(
+            label.uppercase(),
+            style = T.tag.copy(fontSize = 7.sp, letterSpacing = 1.1.sp),
+            color = C.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            b,
+            style = T.bodyBold.copy(fontSize = 12.sp),
+            color = C.p2,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(42.dp)
+        )
     }
 }
 
 @Composable
 private fun ShootoutPanel() {
     Glass(Modifier.fillMaxWidth()) {
-        Text("PENALTY SHOOTOUT", style = T.sub, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text(
+            "PENALTY SHOOTOUT",
+            style = T.sub,
+            color = C.gold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
         Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("${Match.penScore[0]}", style = T.hero.copy(fontSize = 46.sp, color = C.p1), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-            Text("PENS", style = T.tag)
-            Text("${Match.penScore[1]}", style = T.hero.copy(fontSize = 46.sp, color = C.p2), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+            Text(
+                "${Match.penScore[0]}",
+                style = T.hero.copy(fontSize = 46.sp),
+                color = C.p1,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f)
+            )
+            Text("PENS", style = T.tag, color = C.dim)
+            Text(
+                "${Match.penScore[1]}",
+                style = T.hero.copy(fontSize = 46.sp),
+                color = C.p2,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f)
+            )
         }
         Text(
-            "Kicks taken: ${Match.penTaken[0]} — ${Match.penTaken[1]}",
-            style = T.tiny, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
+            "KICKS TAKEN  ${Match.penTaken[0]} — ${Match.penTaken[1]}",
+            style = T.tag.copy(fontSize = 8.sp),
+            color = C.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
-        Match.penLog.take(12).forEach { l ->
-            Text(l, style = T.body.copy(fontSize = 12.sp), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Match.penLog.take(10).forEach { line ->
+            Text(
+                line,
+                style = T.body.copy(fontSize = 12.sp),
+                color = C.text2,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp)
+            )
         }
         if (Match.penLast.isNotBlank()) {
             Spacer(Modifier.height(4.dp))
-            Text(Match.penLast, style = T.title.copy(fontSize = 18.sp, color = C.gold), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            Text(
+                Match.penLast,
+                style = T.title.copy(fontSize = 20.sp),
+                color = C.gold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
 
-/* ---------------------------------------------------------------- RESULT */
+/* ===================================================================== */
+/*                                RESULT                                 */
+/* ===================================================================== */
 
 @Composable
 fun ResultScreen() {
     val ctx = LocalContext.current
     val played = Game.matchPlayed
     val w = if (played) Match.win else -1
-    var view by remember { mutableStateOf(0) }
-    val winScale by animateFloatAsState(
-        targetValue = if (played) 1f else 0.92f,
-        animationSpec = tween(420),
-        label = "win"
-    )
+    val seriesWinner = if (Game.mode == Mode.BO3) {
+        when {
+            Game.seriesWins[0] >= 2 -> 0
+            Game.seriesWins[1] >= 2 -> 1
+            else -> -1
+        }
+    } else -1
+    val fin = if (seriesWinner >= 0) seriesWinner else w
+    var view by remember { mutableStateOf(if (w >= 0) w else 0) }
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+
     Box(Modifier.fillMaxSize()) {
-    Screen("result") {
-        TopBar(if (played) "Full Time" else "Squads Ready", onBack = { Game.home() })
+        AppBg("result")
+        DdPage("result") {
+            Header(
+                when {
+                    seriesWinner >= 0 -> "SERIES COMPLETE"
+                    played -> "FULL TIME"
+                    else -> "SQUADS READY"
+                },
+                Game.mode.title,
+                onBack = { Game.home() }
+            )
 
-        if (played) {
-            Text(
-                if (w < 0) "DRAW" else "${Game.names[w].uppercase()} WINS!",
-                style = T.hero.copy(fontSize = 34.sp, color = if (w < 0) C.muted else C.gold),
-                modifier = Modifier.fillMaxWidth().scale(winScale), textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                "${Match.score[0]} - ${Match.score[1]}" +
-                    if (Match.penScore[0] + Match.penScore[1] > 0)
-                        "  (${Match.penScore[0]}-${Match.penScore[1]} pens)" else "",
-                style = T.title.copy(fontSize = 30.sp),
-                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
-            )
-            if (Game.mode == Mode.BO3) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    "SERIES ${Game.seriesWins[0]} - ${Game.seriesWins[1]}",
-                    style = T.sub.copy(color = C.gold),
-                    modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
+                    when {
+                        seriesWinner >= 0 -> "${Game.names[seriesWinner].uppercase()} WINS THE SERIES!"
+                        played && w >= 0 -> "${Game.names[w].uppercase()} WINS!"
+                        played -> "DRAW"
+                        else -> "TALE OF THE TAPE"
+                    },
+                    style = T.hero.copy(fontSize = 28.sp),
+                    color = if (fin >= 0) C.gold else C.muted,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
                 )
-            }
-            Spacer(Modifier.height(4.dp))
-            Row(
-                Modifier.fillMaxWidth().clip(R12).background(C.panel.copy(alpha = 0.7f)).padding(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("🏅 MVP", style = T.tag)
-                Spacer(Modifier.width(8.dp))
-                Text(Match.mvp.ifBlank { "—" }, style = T.bodyBold.copy(fontSize = 15.sp, color = C.gold), modifier = Modifier.weight(1f))
-                Text("🎉", fontSize = 18.sp)
-            }
-        } else {
-            Text(
-                "${Game.names[0]}  vs  ${Game.names[1]}",
-                style = T.title.copy(fontSize = 20.sp),
-                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
-            )
-            Text(
-                "Both squads are ready. Kick off when you are.",
-                style = T.tiny, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
-            )
-            if (Game.mode == Mode.BO3) {
+                Spacer(Modifier.height(3.dp))
                 Text(
-                    "SERIES ${Game.seriesWins[0]} - ${Game.seriesWins[1]}",
-                    style = T.sub.copy(color = C.gold),
-                    modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
+                    if (played) {
+                        "${Match.score[0]} - ${Match.score[1]}" +
+                            if (Match.penScore[0] + Match.penScore[1] > 0)
+                                "   (${Match.penScore[0]}-${Match.penScore[1]} PENS)" else ""
+                    } else {
+                        "OVR  ${Game.total(0)} - ${Game.total(1)}"
+                    },
+                    style = T.hero.copy(fontSize = 30.sp),
+                    color = C.text,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
-            }
-        }
-
-        Spacer(Modifier.height(10.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (t in 0..1) {
-                Column(
-                    Modifier.weight(1f).clip(R16)
-                        .background(if (t == 0) C.p1.copy(alpha = 0.12f) else C.p2.copy(alpha = 0.12f))
-                        .border(1.dp, if (t == 0) C.p1.copy(alpha = 0.6f) else C.p2.copy(alpha = 0.6f), R16)
-                        .padding(10.dp)
-                ) {
-                    Text(Game.names[t], style = T.bodyBold.copy(fontSize = 13.sp, color = if (t == 0) C.p1 else C.p2), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text("${Game.total(t)}", style = T.title.copy(fontSize = 26.sp))
-                        Text(" OVR", style = T.tag.copy(fontSize = 8.sp))
-                    }
-                    Text("${Game.lineups[t].count { it != null }}/11 • ${Game.formations[t]}", style = T.tag.copy(fontSize = 8.sp))
-                    if (Game.mode == Mode.CHEM) Text("CHEM ${Game.chem(t)}/10 • bonus +${(Game.chem(t) * 0.6).toInt()}", style = T.tag.copy(fontSize = 8.sp, color = C.blue))
-                    if (Game.mode == Mode.LEGENDS && t == 1) Text("+4 LEGENDS HANDICAP", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
-                    if (Game.mode == Mode.SALARY) Text("€${Game.spent[t]}M spent • €${Game.budget[t] - Game.spent[t]}M left", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
-                }
-            }
-        }
-
-        if (Game.mode == Mode.A) {
-            Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (t in 0..1) {
-                    Row(
-                        Modifier.weight(1f).clip(R12).background(C.panel.copy(alpha = 0.7f)).padding(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("SPENT ${Db.eur(Auc.spentTotal[t])}", style = T.tag.copy(fontSize = 8.sp))
-                        Spacer(Modifier.weight(1f))
-                        Text("LEFT ${Db.eur(Auc.budgets[t])}", style = T.tag.copy(fontSize = 8.sp, color = C.gold))
-                    }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (t in 0..1) {
-                Box(
-                    Modifier.weight(1f).clip(CircleShape)
-                        .background(if (view == t) (if (t == 0) C.p1 else C.p2) else C.panel2)
-                        .clickable { view = t }
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
+                if (Game.mode == Mode.BO3) {
                     Text(
-                        "${Game.names[t]} XI",
-                        style = T.tag.copy(color = if (view == t) Color.Black else C.muted),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis
+                        "SERIES  ${Game.seriesWins[0]} - ${Game.seriesWins[1]}",
+                        style = T.tag.copy(fontSize = 9.sp, letterSpacing = 1.4.sp),
+                        color = C.gold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (played && Match.mvp.isNotBlank()) {
+                    Text(
+                        "MVP  ${Match.mvp}",
+                        style = T.tag.copy(fontSize = 9.sp, letterSpacing = 1.2.sp),
+                        color = C.teal,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
-        }
-        Spacer(Modifier.height(8.dp))
-        Pitch(
-            formation = Game.formations[view],
-            lineup = Game.lineups[view],
-            valid = emptyList(),
-            onSlot = {},
-            teamColor = if (view == 0) C.p1 else C.p2,
-            modifier = Modifier.fillMaxWidth().height(320.dp)
-        )
 
-        Spacer(Modifier.height(12.dp))
-        if (!played) {
-            DdBtn("▶ PLAY MATCH", { Match.start() }, Modifier.fillMaxWidth(), fontSize = 20.sp)
-        } else {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                GhostBtn("Share", {
-                    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    val txt = Game.shareText() + "\nScore: ${Match.score[0]}-${Match.score[1]}"
-                    cm.setPrimaryClip(ClipData.newPlainText("Draft Duel", txt))
-                    Game.say("Result copied")
-                }, Modifier.weight(1f))
-                GhostBtn("Home", { Game.home() }, Modifier.weight(1f))
+            Spacer(Modifier.height(12.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                ResultTeamCard(0, view == 0, Modifier.weight(1f)) { view = 0 }
+                ResultTeamCard(1, view == 1, Modifier.weight(1f)) { view = 1 }
             }
-            if (Game.mode == Mode.BO3 && !Game.seriesOver()) {
+
+            if (Game.mode == Mode.A) {
                 Spacer(Modifier.height(8.dp))
-                DdBtn("NEXT SERIES GAME", { Game.nextSeriesGame() }, Modifier.fillMaxWidth(), bg = C.blue2, fg = Color.White)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    AuctionTotal(0, Modifier.weight(1f))
+                    AuctionTotal(1, Modifier.weight(1f))
+                }
             }
-            Spacer(Modifier.height(8.dp))
-            DdBtn("REMATCH", { Game.rematch() }, Modifier.fillMaxWidth())
+
+            Spacer(Modifier.height(10.dp))
+            Pitch(
+                formation = Game.formations[view],
+                lineup = Game.lineups[view],
+                valid = emptyList(),
+                onSlot = {},
+                teamColor = C.player(view),
+                modifier = Modifier.fillMaxWidth().height(340.dp),
+                interactive = false
+            )
+
+            Spacer(Modifier.height(10.dp))
+            ModeStats(view)
+
+            Spacer(Modifier.height(14.dp))
+            if (!played) {
+                DdBtn(
+                    "⚽ PLAY MATCH",
+                    { Match.start() },
+                    Modifier.fillMaxWidth(),
+                    height = 56.dp,
+                    fontSize = 24.sp,
+                    shine = true
+                )
+            } else {
+                if (Game.mode == Mode.BO3 && !Game.seriesOver()) {
+                    DdBtn(
+                        "NEXT SERIES GAME",
+                        { Game.nextSeriesGame() },
+                        Modifier.fillMaxWidth(),
+                        kind = BtnKind.PRIMARY,
+                        height = 50.dp,
+                        fontSize = 18.sp,
+                        shine = true
+                    )
+                    Spacer(Modifier.height(7.dp))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    GhostBtn("REMATCH", {
+                        if (Game.mode == Mode.BO3) {
+                            Game.seriesWins[0] = 0
+                            Game.seriesWins[1] = 0
+                        }
+                        Game.rematch()
+                    }, Modifier.weight(1f), fontSize = 12.sp)
+                    GhostBtn("SHARE", { Game.copyShare(ctx) }, Modifier.weight(1f), fontSize = 12.sp)
+                    GhostBtn("HOME", { Game.home() }, Modifier.weight(1f), fontSize = 12.sp)
+                }
+            }
+            Spacer(Modifier.height(18.dp))
         }
-        if (played && Game.mode == Mode.BO3 && Game.seriesOver()) {
-            Spacer(Modifier.height(6.dp))
+        if (played && fin >= 0 && shown) Confetti(true)
+    }
+}
+
+@Composable
+private fun ResultTeamCard(t: Int, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val col = C.player(t)
+    Column(
+        modifier
+            .clip(R14)
+            .background(
+                if (selected) Brush.verticalGradient(listOf(C.panel.copy(alpha = .95f), C.bg2))
+                else Brush.verticalGradient(listOf(C.panel.copy(alpha = .45f), C.bg2.copy(alpha = .8f)))
+            )
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) col else C.line.copy(alpha = .7f), R14)
+            .clickable { onClick() }
+            .padding(9.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "SERIES WON BY ${Game.names[if (Game.seriesWins[0] > Game.seriesWins[1]) 0 else 1].uppercase()}",
-                style = T.sub.copy(color = C.gold), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
+                Game.names[t],
+                style = T.bodyBold.copy(fontSize = 12.sp),
+                color = if (selected) C.text else C.muted,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(Game.formations[t], style = T.tag.copy(fontSize = 7.sp), color = C.dim)
+        }
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("${Game.total(t)}", style = T.hero.copy(fontSize = 30.sp), color = col)
+            Spacer(Modifier.width(4.dp))
+            Text(
+                "${Game.lineups[t].count { it != null }}/11",
+                style = T.tag.copy(fontSize = 8.sp),
+                color = C.dim,
+                modifier = Modifier.padding(bottom = 4.dp)
             )
         }
-        Spacer(Modifier.height(20.dp))
     }
-    Confetti(played && w >= 0)
+}
+
+@Composable
+private fun AuctionTotal(t: Int, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            .clip(R12)
+            .background(C.bg2.copy(alpha = .8f))
+            .border(1.dp, C.lineSoft, R12)
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("SPENT / LEFT", style = T.tag.copy(fontSize = 7.sp), color = C.dim)
+        Text(
+            "${com.draftduel.game.Auc.spentTotal[t]}M / ${com.draftduel.game.Auc.budgets[t]}M",
+            style = T.btn.copy(fontSize = 14.sp),
+            color = C.player(t)
+        )
+    }
+}
+
+@Composable
+private fun ModeStats(t: Int) {
+    val lines = mutableListOf<String>()
+    if (Game.mode == Mode.CHEM) lines += "CHEMISTRY ${Game.chem(0)} - ${Game.chem(1)}"
+    if (Game.mode == Mode.SALARY) lines += "SALARY ${Game.spent[0]}/${Game.budget[0]}M  -  ${Game.spent[1]}/${Game.budget[1]}M"
+    if (Game.mode == Mode.LEGENDS) lines += "PLAYER 2 +4 OVR HANDICAP"
+    if (Game.mode == Mode.ERA) lines += "ERA ${Game.era}s"
+    if (Game.mode == Mode.BO3) lines += "BEST OF 3  •  ${Game.seriesWins[0]} - ${Game.seriesWins[1]}"
+    if (lines.isEmpty()) return
+    Glass(Modifier.fillMaxWidth()) {
+        lines.forEach { line ->
+            Text(
+                line,
+                style = T.tag.copy(fontSize = 9.sp, letterSpacing = 1.1.sp),
+                color = C.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+            )
+        }
     }
 }
