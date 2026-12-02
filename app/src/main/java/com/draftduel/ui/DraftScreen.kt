@@ -437,7 +437,7 @@ private fun DraftSheet(
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             listOf("ALL", "GK", "DEF", "MID", "FWD").forEach { t ->
-                Chip(t, Game.tab == t) { Game.tab = t }
+                Chip(t, Game.tab == t, onClick = { Game.tab = t })
             }
         }
         Spacer(Modifier.height(6.dp))

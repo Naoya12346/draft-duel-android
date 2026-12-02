@@ -109,10 +109,10 @@ fun SettingsScreen() {
                     Spacer(Modifier.height(8.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         skins.forEachIndexed { i, name ->
-                            Chip(name, Game.settings.skin == i) {
+                            Chip(name, Game.settings.skin == i, onClick = {
                                 Game.settings = Game.settings.copy(skin = i)
                                 Game.persist()
-                            }
+                            })
                         }
                     }
                 }
@@ -405,7 +405,7 @@ fun AdminScreen() {
             onBack = { Game.back() },
             right = { GhostBtn("LOGOUT", { ok = false }, fontSize = 10.sp) }
         )
-        Segmented(listOf("PLAYERS", "ADD", "TOOLS"), tab) { tab = it }
+        Segmented(listOf("PLAYERS", "ADD", "TOOLS"), tab, onSelect = { tab = it })
         Spacer(Modifier.height(10.dp))
 
         when (tab) {

@@ -246,8 +246,12 @@ private fun HeroLogo() {
                 Spacer(Modifier.width(8.dp))
                 Text(
                     "DUEL",
-                    style = T.hero.copy(
+                    style = TextStyle(
+                        fontFamily = Barlow,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontStyle = FontStyle.Italic,
                         fontSize = size,
+                        letterSpacing = (-0.5).sp,
                         brush = Brush.linearGradient(
                             listOf(
                                 Color(0xFFC98A0C), Color(0xFFFFE27A), Color.White,
@@ -775,7 +779,7 @@ fun TeamsScreen() {
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Mode.entries.filter { it != Mode.A }.forEach { m ->
-                Chip(m.title, filter == m) { filter = m; openKey = null }
+                Chip(m.title, filter == m, onClick = { filter = m; openKey = null })
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -903,7 +907,7 @@ fun FormationScreen() {
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Game.decades().forEach { d ->
-                    Chip("${d}s", Game.era == d) { Game.era = d }
+                    Chip("${d}s", Game.era == d, onClick = { Game.era = d })
                 }
             }
             Spacer(Modifier.height(10.dp))
