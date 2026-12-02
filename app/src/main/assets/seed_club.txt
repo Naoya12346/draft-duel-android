@@ -1,0 +1,30 @@
+RMA|Real Madrid|2002|Casillas:GK:84,Hierro:CB:86,Helguera:CB:78,Roberto Carlos:LB:89,Salgado:RB:80,Makelele:DM:86,McManaman:CM:78,Figo:RW:91,Zidane:AM:95,Solari:LM:76,Raul:ST:90,Morientes:ST:82
+BAR|Barcelona|2011|Valdes:GK:84,Pique:CB:87,Puyol:CB:88,Abidal:LB:84,Alves:RB:87,Busquets:DM:88,Xavi:CM:92,Iniesta:CM:93,Fabregas:AM:85,Messi:RW:98,Villa:LW:87,Pedro:LW:82
+MUN|Man United|1999|Schmeichel:GK:88,Stam:CB:87,Johnsen:CB:80,Irwin:LB:82,G. Neville:RB:82,Keane:CM:90,Scholes:CM:86,Beckham:RM:88,Giggs:LM:88,Yorke:ST:89,Cole:ST:86,Sheringham:ST:82
+LIV|Liverpool|2019|Alisson:GK:90,Van Dijk:CB:90,Matip:CB:80,Robertson:LB:86,Alexander-Arnold:RB:86,Fabinho:DM:85,Henderson:CM:82,Wijnaldum:CM:82,Keita:CM:78,Salah:RW:92,Mane:LW:90,Firmino:ST:86
+MIL|AC Milan|2007|Dida:GK:85,Nesta:CB:87,Kaladze:CB:78,Maldini:LB:88,Cafu:RB:84,Pirlo:DM:90,Gattuso:CM:84,Ambrosini:CM:80,Seedorf:CM:85,Kaka:AM:94,Inzaghi:ST:84,Gilardino:ST:80
+INT|Inter|2010|Julio Cesar:GK:90,Lucio:CB:86,Samuel:CB:86,Chivu:LB:80,Maicon:RB:88,Zanetti:DM:82,Cambiasso:CM:84,Motta:CM:78,Sneijder:AM:91,Eto'o:RW:88,Pandev:LW:80,Milito:ST:88
+BAY|Bayern|2013|Neuer:GK:92,Boateng:CB:84,Dante:CB:82,Alaba:LB:84,Lahm:RB:88,Schweinsteiger:DM:87,Javi Martinez:DM:84,Kroos:CM:86,Robben:RW:91,Ribery:LW:91,Muller:AM:86,Mandzukic:ST:85,Gomez:ST:82
+CHE|Chelsea|2012|Cech:GK:88,Terry:CB:86,David Luiz:CB:80,A. Cole:LB:84,Ivanovic:RB:80,Mikel:DM:78,Essien:CM:83,Lampard:CM:87,Mata:AM:85,Malouda:LW:78,Drogba:ST:88,Torres:ST:80
+JUV|Juventus|1996|Peruzzi:GK:86,Ferrara:CB:82,Montero:CB:84,Pessotto:LB:78,Torricelli:RB:76,Deschamps:DM:82,Conte:CM:82,Jugovic:CM:78,Di Livio:RM:74,Del Piero:AM:90,Vialli:ST:84,Ravanelli:ST:84
+JUV|Juventus|2017|Buffon:GK:90,Bonucci:CB:88,Chiellini:CB:87,Barzagli:CB:84,Alex Sandro:LB:86,Dani Alves:RB:86,Pjanic:CM:86,Khedira:CM:82,Dybala:AM:86,Mandzukic:LW:84,Higuain:ST:88
+ARS|Arsenal|2004|Lehmann:GK:84,Toure:CB:82,Campbell:CB:86,A. Cole:LB:86,Lauren:RB:80,Vieira:DM:90,Gilberto:DM:82,Pires:LM:88,Ljungberg:RM:84,Bergkamp:AM:88,Henry:ST:95,Reyes:LW:78
+MCI|Man City|2023|Ederson:GK:88,Dias:CB:89,Stones:CB:86,Akanji:CB:82,Walker:RB:84,Gvardiol:LB:82,Rodri:DM:91,Gundogan:CM:86,De Bruyne:CM:92,Bernardo Silva:RW:88,Foden:LW:86,Haaland:ST:92
+PSG|PSG|2025|Donnarumma:GK:89,Marquinhos:CB:87,Pacho:CB:82,Nuno Mendes:LB:86,Hakimi:RB:88,Vitinha:CM:87,Joao Neves:CM:84,Fabian Ruiz:CM:83,Doue:RW:83,Kvaratskhelia:LW:86,Barcola:LW:82,Dembele:ST:90
+ATM|Atletico|2014|Courtois:GK:88,Miranda:CB:84,Godin:CB:86,Filipe Luis:LB:84,Juanfran:RB:80,Gabi:DM:84,Tiago:CM:80,Koke:CM:82,Arda Turan:AM:83,Raul Garcia:RM:78,Diego Costa:ST:88,Villa:ST:84
+POR|Porto|2004|Vitor Baia:GK:82,Ricardo Carvalho:CB:84,Jorge Costa:CB:78,Nuno Valente:LB:76,Paulo Ferreira:RB:78,Costinha:DM:78,Maniche:CM:80,Deco:AM:88,Alenichev:LM:76,Carlos Alberto:RW:76,Derlei:ST:76
+AJX|Ajax|1995|Van der Sar:GK:86,F. de Boer:CB:84,Blind:LB:82,Reiziger:RB:76,Rijkaard:CM:85,Davids:DM:84,Seedorf:CM:82,Litmanen:AM:86,Overmars:LW:86,Finidi:RW:80,Kluivert:ST:82
+DOR|Dortmund|2013|Weidenfeller:GK:80,Hummels:CB:86,Subotic:CB:80,Schmelzer:LB:76,Piszczek:RB:80,Bender:DM:78,Gundogan:CM:84,Gotze:AM:86,Reus:LW:88,Blaszczykowski:RM:80,Lewandowski:ST:90
+BAR|Barcelona|2009|Valdes:GK:85,Puyol:CB:90,Pique:CB:88,Abidal:LB:85,Alves:RB:88,Busquets:DM:89,Xavi:CM:94,Iniesta:CM:94,Yaya Toure:DM:85,Messi:RW:96,Henry:LW:90,Eto'o:ST:88
+RMA|Real Madrid|2017|Navas:GK:84,Ramos:CB:90,Varane:CB:88,Carvajal:RB:86,Marcelo:LB:88,Casemiro:DM:87,Kroos:CM:90,Modric:CM:90,Isco:AM:86,Cristiano Ronaldo:LW:96,Benzema:ST:88,Bale:RW:88
+MUN|Man United|2008|Van der Sar:GK:87,Vidic:CB:88,Ferdinand:CB:88,Evra:LB:86,Neville:RB:82,Carrick:CM:85,Scholes:CM:88,Anderson:CM:78,Cristiano Ronaldo:RW:95,Rooney:ST:89,Tevez:ST:85,Giggs:LW:87
+CHE|Chelsea|2005|Cech:GK:88,Terry:CB:90,Carvalho:CB:86,Ferreira:RB:80,Gallas:CB:84,Mikel:DM:82,Lampard:CM:90,Essien:CM:86,Joe Cole:LW:85,Drogba:ST:89,Crespo:ST:85,Robben:RW:86
+LIV|Liverpool|2005|Dudek:GK:82,Carraher:CB:85,Hyypia:CB:84,Riise:LB:80,Finnan:RB:80,Alonso:DM:88,Gerrard:CM:90,Kewell:LW:82,Garcia:RW:82,Morientes:ST:85,Baros:ST:80
+BAY|Bayern|2020|Neuer:GK:93,Pavard:CB:84,Alaba:CB:86,Hernandez:LB:84,Mazraoui:RB:82,Kimmich:DM:90,Goretzka:CM:86,Muller:AM:88,Sane:LW:85,Gnabry:RW:86,Lewandowski:ST:93,Thiago:CM:88
+MCI|Man City|2024|Ederson:GK:89,Dias:CB:90,Stones:CB:87,Gvardiol:LB:86,Walker:RB:85,Rodri:DM:93,De Bruyne:CM:93,Foden:AM:89,Bernardo Silva:RW:88,Doku:LW:85,Haaland:ST:93,Kovacic:CM:84
+PSG|PSG|2015|Sirigu:GK:83,Silva:CB:89,Marquinhos:CB:86,Maxwell:LB:82,Van der Wiel:RB:80,Matuidi:CM:86,Verratti:CM:88,Ibrahimovic:ST:91,Cavani:ST:88,Neymar:LW:92,Di Maria:RW:86,Pastore:AM:85
+ARS|Arsenal|2024|Raya:GK:84,Saliba:CB:87,Gabriel:CB:86,Zinchenko:LB:82,White:RB:83,Rice:DM:89,Partey:CM:84,Odegaard:AM:90,Saka:RW:90,Martinelli:LW:84,Havertz:AM:84,Sterling:LW:82
+JUV|Juventus|2020|Szczesny:GK:85,Bonucci:CB:88,Chiellini:CB:88,Danilo:RB:82,Alex Sandro:LB:86,Bentancur:CM:83,Pjanic:CM:87,Rabiot:CM:85,Dybala:AM:88,Cristiano Ronaldo:LW:94,Morata:ST:84,Kulusevski:RW:82
+DOR|Dortmund|2024|Kobel:GK:84,Sule:CB:83,Bensebaini:LB:81,Ryerson:RB:80,Emre Can:DM:84,Sabitzer:CM:84,Brandt:AM:86,Adeyemi:RW:84,Gittens:LW:78,Guirassy:ST:86,Malen:ST:82
+ATM|Atletico|2020|Oblak:GK:89,Gimenez:CB:86,Savic:CB:84,Hermoso:LB:82,Llorente:RB:82,Koke:CM:84,Saul:CM:82,Griezmann:ST:89,Luis Suarez:ST:88,Joao Felix:AM:84,Correa:RW:82
+AJX|Ajax|2019|Onana:GK:82,de Ligt:CB:87,Blind:CB:84,Mazraoui:RB:82,Dolberg:LB:78,Frenkie de Jong:DM:87,Van de Beek:CM:85,Ziyech:AM:88,Neres:LW:83,Promes:RW:84,Tadic:AM:86,Huntelaar:ST:80

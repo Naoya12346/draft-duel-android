@@ -1,0 +1,53 @@
+br|Brazil|2002|Marcos:GK:84,Dida:GK:75,Lucio:CB:84,Edmilson:CB:80,Roque Junior:CB:76,Roberto Carlos:LB:89,Cafu:RB:89,Gilberto Silva:DM:83,Kleberson:CM:77,Juninho Paulista:AM:80,Rivaldo:AM:91,Ronaldinho:LW:88,Denilson:RW:75,Ronaldo:ST:94,Luizao:ST:71
+fr|France|1998|Barthez:GK:84,Desailly:CB:88,Blanc:CB:85,Leboeuf:CB:80,Lizarazu:LB:84,Thuram:RB:86,Deschamps:DM:83,Petit:CM:81,Zidane:AM:95,Djorkaeff:AM:84,Karembeu:RM:74,Henry:LW:85,Dugarry:RW:79,Guivarc'h:ST:75,Trezeguet:ST:77
+es|Spain|2010|Casillas:GK:91,Pique:CB:86,Puyol:CB:88,Marchena:CB:77,Capdevila:LB:79,Sergio Ramos:RB:86,Busquets:DM:87,Xabi Alonso:CM:86,Xavi:CM:92,Iniesta:AM:93,Fabregas:AM:84,Silva:RW:86,Pedro:LW:80,Villa:ST:89,Torres:ST:85,Navas:RM:75
+de|Germany|2014|Neuer:GK:94,Hummels:CB:88,Boateng:CB:87,Mertesacker:CB:80,Howedes:LB:80,Lahm:RB:89,Schweinsteiger:DM:88,Khedira:CM:83,Kroos:CM:91,Ozil:AM:87,Gotze:AM:81,Schurrle:LW:78,Muller:RW:89,Klose:ST:84,Podolski:LM:76
+ar|Argentina|2022|E. Martinez:GK:88,Romero:CB:85,Otamendi:CB:83,Li. Martinez:CB:82,Tagliafico:LB:79,Molina:RB:79,De Paul:CM:84,E. Fernandez:CM:83,Mac Allister:CM:82,Paredes:DM:80,Di Maria:LW:86,Messi:RW:96,Lautaro:ST:84,J. Alvarez:ST:82,Acuna:LB:80,Montiel:RB:76
+it|Italy|2006|Buffon:GK:92,Cannavaro:CB:93,Nesta:CB:88,Materazzi:CB:83,Grosso:LB:82,Zambrotta:RB:86,Pirlo:DM:91,Gattuso:CM:84,Perrotta:CM:80,Camoranesi:RM:81,Totti:AM:88,Del Piero:AM:86,Gilardino:ST:80,Toni:ST:83,Iaquinta:ST:78
+nl|Netherlands|1988|Van Breukelen:GK:82,Koeman:CB:87,Rijkaard:CB:89,Van Tiggelen:LB:77,Van Aerle:RB:79,Wouters:DM:82,Gullit:CM:94,Muhren:CM:78,Vanenburg:LM:79,Van't Schip:RM:76,Kieft:ST:76,Van Basten:ST:95,Bosman:ST:70
+us|USA|2002|Friedel:GK:80,Keller:GK:68,Agoos:CB:79,Sanneh:CB:84,Pope:CB:77,Berhalter:LB:74,Hejduk:RB:79,Reyna:CM:81,Mastroeni:DM:72,Cobi Jones:LM:79,O'Brien:LW:86,Donovan:RW:84,McBride:ST:82,Beasley:ST:76,Lewis:LM:66
+gb|England|2004|James:GK:82,Terry:CB:85,Ferdinand:CB:86,Campbell:CB:85,A. Cole:LB:86,G. Neville:RB:82,Gerrard:CM:89,Lampard:CM:89,Scholes:CM:87,Beckham:RM:88,J. Cole:LM:82,Rooney:ST:88,Owen:ST:87,Heskey:ST:76,Jenas:CM:73
+pt|Portugal|2016|Rui Patricio:GK:82,Pepe:CB:85,Fonte:CB:79,Guerreiro:LB:78,Cedric:RB:75,W. Carvalho:DM:81,Joao Mario:CM:80,Renato Sanches:CM:77,Adrien Silva:CM:78,Nani:LW:80,Quaresma:RW:77,Ronaldo:ST:94,Eder:ST:70,Danilo:DM:74
+jp|Japan|2018|Kawashima:GK:75,Yoshida:CB:74,Sakai:RB:72,Nagatomo:LB:75,Hasebe:DM:76,Shibasaki:CM:75,Haraguchi:RM:74,Inui:LM:76,Kagawa:AM:78,Okazaki:ST:74,Osako:ST:73,Honda:AM:76,Ueda:ST:62
+kr|South Korea|2002|Lee Woon-jae:GK:76,Hong Myung-bo:CB:80,Kim Tae-young:CB:74,Choi Jin-cheul:CB:73,Lee Young-pyo:LB:78,Song Chong-gug:RB:72,Yoo Sang-chul:DM:76,Kim Nam-il:CM:72,Park Ji-sung:AM:79,Lee Eul-yong:CM:72,Ahn Jung-hwan:RW:76,Seol Ki-hyeon:LW:74,Hwang Sun-hong:ST:73,Cha Du-ri:RM:70
+ng|Nigeria|1996|Rufai:GK:76,Taribo West:CB:78,Okechukwu:CB:72,Babayaro:LB:77,Eguavoen:RB:66,Oliseh:DM:78,Okocha:AM:87,Finidi George:RW:80,Amuneke:LW:80,Babangida:RM:72,Kanu:ST:85,Ikpeba:ST:74
+mx|Mexico|2006|O. Sanchez:GK:80,Rafa Marquez:CB:84,Osorio:CB:76,Salcido:LB:80,F. Rodriguez:RB:70,Pardo:DM:76,Torrado:DM:75,R. Morales:LM:74,Zinha:AM:74,Borgetti:ST:78,Bravo:ST:76,Franco:ST:74
+hr|Croatia|2018|Subasic:GK:82,Vrsaljko:RB:80,Lovren:CB:80,Vida:CB:78,Corluka:CB:70,Strinic:LB:73,Rakitic:CM:86,Modric:CM:91,Brozovic:DM:82,Perisic:LW:83,Rebic:RM:78,Kramaric:AM:78,Mandzukic:ST:84
+be|Belgium|2018|Courtois:GK:90,Alderweireld:CB:84,Kompany:CB:85,Vertonghen:CB:84,Meunier:RB:78,Chadli:LM:78,Witsel:DM:83,De Bruyne:AM:91,Fellaini:CM:79,Hazard:LW:90,Lukaku:ST:86,Mertens:RW:84,Dembele:CM:80,Batshuayi:ST:76
+uy|Uruguay|2010|Muslera:GK:80,Lugano:CB:80,Godin:CB:83,Victorino:CB:76,Fucile:LB:72,Maxi Pereira:RB:78,Arevalo Rios:DM:74,Perez:CM:76,Gargano:CM:74,Forlan:AM:90,Suarez:ST:86,Cavani:ST:84,Abreu:ST:75
+co|Colombia|2014|Ospina:GK:80,Zuniga:RB:76,Yepes:CB:76,Zapata:CB:77,Armero:LB:75,Guarin:CM:80,C. Sanchez:DM:78,Cuadrado:RM:82,James Rodriguez:AM:88,Ibarbo:LM:72,Gutierrez:ST:72,Jackson Martinez:ST:80,Balanta:CB:66
+hu|Hungary|1954|Grosics:GK:88,Lorant:CB:80,Buzansky:CB:82,Lantos:LB:78,Bozsik:CM:90,Zakarias:DM:80,Hidegkuti:AM:92,Czibor:LW:85,Budai:RW:80,Kocsis:ST:94,Puskas:ST:96
+br|Brazil|1958|Gilmar:GK:84,Bellini:CB:80,Orlando:CB:78,Nilton Santos:LB:88,De Sordi:RB:76,Zito:DM:80,Didi:CM:90,Pele:AM:92,Zagallo:LW:82,Garrincha:RW:94,Vava:ST:86
+br|Brazil|1970|Felix:GK:80,Brito:CB:80,Piazza:CB:78,Everaldo:LB:76,Carlos Alberto:RB:88,Clodoaldo:DM:82,Gerson:CM:88,Tostao:AM:88,Rivelino:LW:90,Jairzinho:RW:90,Pele:ST:98
+gb|England|1966|Banks:GK:90,J. Charlton:CB:84,Moore:CB:90,Wilson:LB:80,Cohen:RB:80,Stiles:DM:80,B. Charlton:CM:92,Ball:CM:82,Peters:AM:84,Hunt:ST:80,Hurst:ST:84
+de|West Germany|1974|Maier:GK:90,Beckenbauer:CB:95,Schwarzenbeck:CB:80,Breitner:LB:87,Vogts:RB:85,Bonhof:DM:82,Overath:CM:85,Netzer:AM:86,Holzenbein:LW:80,Grabowski:RW:80,G. Muller:ST:94
+nl|Netherlands|1974|Jongbloed:GK:76,Krol:CB:86,Haan:CB:82,Rijsbergen:CB:80,Suurbier:RB:78,Jansen:CM:82,Neeskens:CM:88,Cruyff:AM:97,Rensenbrink:LW:84,Rep:RW:84,Van Hanegem:CM:85
+ar|Argentina|1986|Pumpido:GK:80,Brown:CB:80,Ruggeri:CB:82,Garre:LB:72,Cuciuffo:RB:76,Batista:DM:80,Burruchaga:CM:83,Enrique:CM:80,Maradona:AM:98,Borghi:LW:75,Valdano:ST:85
+it|Italy|1982|Zoff:GK:90,Scirea:CB:90,Collovati:CB:80,Gentile:CB:84,Cabrini:LB:84,Oriali:DM:80,Tardelli:CM:87,Antognoni:AM:86,Conti:RW:86,Rossi:ST:91,Graziani:ST:80
+dk|Denmark|1992|Schmeichel:GK:90,K. Nielsen:CB:78,Christiansen:CB:76,Christofte:LB:70,Sivebaek:RB:72,J. Jensen:DM:80,Vilfort:CM:78,B. Laudrup:LW:88,Povlsen:RW:84,H. Larsen:ST:80,L. Olsen:CB:76
+tr|Turkey|2002|Rustu:GK:84,Alpay:CB:78,Unsal:CB:74,Penbe:LB:72,Davala:RB:74,Tugay:CM:78,Emre Asik:DM:72,Emre Belozoglu:AM:80,Basturk:LW:75,Hasan Sas:RW:76,Sukur:ST:82,Mansiz:ST:76
+ma|Morocco|2022|Bounou:GK:86,Saiss:CB:80,Aguerd:CB:80,Mazraoui:LB:79,Hakimi:RB:85,Amrabat:DM:82,Ounahi:CM:78,Amallah:CM:76,Boufal:LW:78,Ziyech:RW:82,En-Nesyri:ST:79
+eg|Egypt|2018|El Shenawy:GK:78,Hegazi:CB:76,Gabr:CB:70,Abdel-Shafy:LB:70,A. Fathy:RB:70,Elneny:DM:76,Said:CM:70,Trezeguet:LW:76,Salah:RW:90,Marwan Mohsen:ST:68,Tarek Hamed:DM:72,El Hadary:GK:74
+ci|Ivory Coast|2006|Barry:GK:72,K. Toure:CB:78,Meite:CB:70,Tiene:LB:68,Eboue:RB:72,Zokora:DM:76,Y. Toure:CM:80,Kalou:LW:78,Dindane:RW:76,Drogba:ST:90,Gervinho:LW:76
+au|Australia|2006|Schwarzer:GK:82,Neill:CB:76,Moore:CB:72,Chipperfield:LB:74,Emerton:RB:78,Grella:DM:72,Bresciano:CM:76,Cahill:AM:82,Kewell:LW:82,Viduka:ST:82,Aloisi:ST:70
+pl|Poland|1974|Tomaszewski:GK:82,Zmuda:CB:80,Musial:CB:74,Szymanowski:LB:74,Gorgon:CB:78,Kasperczak:CM:78,Deyna:AM:88,Gadocha:LW:82,Lato:RW:86,Szarmach:ST:78,Maszczyk:CM:75
+fr|France|2022|Lloris:GK:86,Varane:CB:85,Upamecano:CB:82,T. Hernandez:LB:84,Kounde:RB:82,Tchouameni:DM:82,Rabiot:CM:82,Griezmann:AM:87,Dembele:RW:83,Giroud:ST:82,Mbappe:ST:94
+es|Spain|2024|Unai Simon:GK:86,Laporte:CB:83,Le Normand:CB:82,Cucurella:LB:82,Carvajal:RB:86,Rodri:DM:91,Pedri:CM:86,Fabian Ruiz:CM:84,Olmo:AM:86,N. Williams:LW:85,Yamal:RW:88,Morata:ST:80
+gb|England|2024|Pickford:GK:82,Stones:CB:85,Guehi:CB:83,Trippier:LB:80,Walker:RB:83,Rice:DM:87,Mainoo:CM:78,Bellingham:AM:90,Foden:LW:87,Saka:RW:88,Kane:ST:90,Palmer:AM:82
+br|Brazil|1994|Taffarel:GK:83,Jorginho:CB:85,Aldair:CB:86,Ricardo Rocha:CB:80,Branco:LB:80,Cafu:RB:85,Dunga:DM:87,Zico:AM:88,Rai:AM:84,Bebeto:ST:88,Romario:ST:95,Ronaldo:ST:88
+de|Germany|1990|Illgner:GK:85,Buchwald:CB:84,Augenthaler:CB:82,Brehme:LB:86,Reuter:RB:83,Matthaus:DM:94,Effenberg:CM:84,Hassler:AM:88,Klinsmann:ST:90,Voller:ST:88,Beinlich:CM:76
+it|Italy|1990|Zenga:GK:87,Baresi:CB:94,Costacurta:CB:88,Ferri:CB:84,Maldini:LB:92,Donnarumma:RB:80,Ancelotti:DM:84,De Agostini:CM:83,Giannini:CM:85,Vialli:ST:88,Carnevale:ST:78
+fr|France|2000|Barthez:GK:85,Thuram:CB:88,Desailly:CB:88,Blanc:CB:86,Lizarazu:LB:84,Deschamps:DM:85,Petit:CM:83,Vieira:DM:87,Zidane:AM:96,Djorkaeff:AM:85,Henry:LW:88,Trezeguet:ST:84,Dugarry:ST:78,Wiltord:RW:80
+es|Spain|2008|Casillas:GK:92,Puyol:CB:90,Pique:CB:87,Marchena:CB:82,Capdevila:LB:82,Sergio Ramos:RB:88,Senna:DM:85,Busquets:DM:86,Xavi:CM:93,Iniesta:AM:92,Fabregas:CM:86,Silva:RW:87,Villa:ST:91,Torres:ST:85
+nl|Netherlands|2010|Stekelenburg:GK:83,Mathijsen:CB:82,Van der Wiel:RB:82,Braafheid:LB:78,Van Bommel:DM:86,De Jong:DM:82,Sneijder:AM:92,Van der Vaart:AM:88,Robben:RW:92,Van Persie:ST:90,Kuyt:ST:82,Nistelrooy:ST:86,Elia:LW:76
+pt|Portugal|2004|Ricardo:GK:82,Carvalho:CB:85,Jorge Costa:CB:80,Miguel:RB:80,Rui Jorge:LB:78,Costinha:DM:80,Maniche:CM:85,Deco:AM:88,Figo:RW:90,Cristiano Ronaldo:RW:88,Nuno Gomes:ST:80,Pauleta:ST:82
+gb|England|1990|Shilton:GK:82,Wright:CB:84,Adams:CB:86,Pallister:CB:80,Pearce:LB:82,Stevens:RB:78,Gascoigne:CM:88,Barnes:LW:87,Platt:AM:85,Lineker:ST:88,Beardsley:ST:80
+ar|Argentina|1978|Fillol:GK:84,Passarella:CB:89,Galvan:CB:83,Olguin:RB:80,Tarantini:LB:80,Gallego:DM:84,Kempes:ST:93,Bertoni:AM:85,Valdano:LW:80,Houseman:RW:78,Luque:ST:80
+us|USA|2014|Howard:GK:84,Besler:CB:81,Brooks:CB:80,Gonzalez:CB:79,Johnson:LB:78,Cherundolo:RB:78,Beckerman:DM:78,Bradley:CM:82,Dempsey:AM:85,Donovan:LW:84,Altidore:ST:78,Guzan:RW:76
+jp|Japan|2022|Gonda:GK:78,Yoshida:CB:82,Itakura:CB:79,Taniguchi:CB:78,Nagatomo:LB:76,Doan:RW:81,Endo:DM:82,Kubo:RW:84,Mitoma:LW:84,Kamada:AM:82,Maeda:ST:78,Osako:ST:77
+kr|South Korea|2022|Kim Seung-gyu:GK:79,Kim Young-gwon:CB:81,Minjae Kim:CB:83,Hong Chul:CB:78,Kim Jin-su:LB:79,Seol Young-woo:RB:78,Park Seung-ho:DM:80,Lee Kang-in:AM:84,Hwang Hee-chan:LW:82,Son Heung-min:RW:91,Cho Gue-sung:ST:80
+ng|Nigeria|2014|Enyeama:GK:85,Balogun:CB:80,Omeruo:CB:78,Ebue:RB:80,Mikel:DM:84,Ogu:CM:78,Musa:AM:82,Onyeka:DM:78,Odemwingie:RW:82,Ighalo:ST:80,Emenike:ST:82
+ci|Ivory Coast|2015|Barry:GK:76,Kolo Toure:CB:78,Bailly:CB:82,Aurier:RB:79,Die:RB:76,Zokora:DM:77,Serey Die:DM:76,Max Gradel:LW:82,Gervinho:LW:82,Drogba:ST:88,Kalou:RW:78,Bony:ST:80
+mx|Mexico|2022|Ochoa:GK:82,Montes:CB:82,Araujo:CB:81,Gallardo:LB:78,Jorge Sanchez:RB:77,Luis Chavez:DM:81,Edson Alvarez:DM:84,Herrera:CM:78,Vega:RW:80,Lozano:LW:82,Jimenez:ST:82
+hr|Croatia|2022|Livakovic:GK:86,Gvardiol:CB:84,Erlic:CB:80,Sutalo:CB:78,Juranovic:RB:78,Stankovic:LB:78,Modric:DM:91,Kovacic:CM:86,Brozovic:CM:84,Perisic:LW:86,Pasalic:RW:80,Kramaric:ST:82,Majer:CM:79
+be|Belgium|2014|Courtois:GK:85,Kompany:CB:86,Vermaelen:CB:82,Vertonghen:CB:84,Meunier:RB:77,Defour:DM:78,Witsel:DM:84,De Bruyne:AM:90,Hazard:LW:90,Mirallas:RW:80,Lukaku:ST:84,Origi:ST:79
