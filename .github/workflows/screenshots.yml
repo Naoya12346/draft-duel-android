@@ -1,0 +1,137 @@
+name: UI Screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    name: Capture emulator screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Run emulator and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            mkdir -p shots
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.draftduel/.MainActivity
+            sleep 9
+            adb exec-out screencap -p > shots/00-launch.png
+
+            tap_text() {
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+              adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+              local xy
+              xy=$(python3 - "$1" <<'PY'
+            import re, sys
+            needle = sys.argv[1]
+            try:
+                xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
+            except Exception:
+                sys.exit(0)
+            for tag in re.findall(r'<node[^>]*>', xml):
+                m = re.search(r'text="([^"]*)"', tag)
+                text = (m.group(1) if m else '')
+                if needle.lower() in text.lower():
+                    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                    if b:
+                        x1, y1, x2, y2 = map(int, b.groups())
+                        print((x1 + x2) // 2, (y1 + y2) // 2)
+                        break
+            PY
+            )
+              if [ -n "$xy" ]; then
+                echo "tap '$1' at $xy"
+                adb shell input tap $xy
+                return 0
+              fi
+              echo "text not found: $1"
+              return 1
+            }
+
+            # dismiss tutorial if present, then clean home
+            tap_text "LET'S PLAY" || adb shell input tap 540 1560
+            sleep 2
+            adb exec-out screencap -p > shots/01-home.png
+
+            # modes
+            adb shell input tap 924 1728
+            sleep 2
+            adb exec-out screencap -p > shots/02-modes.png
+            adb shell input keyevent 4
+            sleep 2
+
+            # teams
+            adb shell input tap 156 1728
+            sleep 2
+            adb exec-out screencap -p > shots/03-teams.png
+            adb shell input keyevent 4
+            sleep 2
+
+            # formation
+            adb shell input tap 540 1710
+            sleep 2
+            adb exec-out screencap -p > shots/04-formation.png
+
+            # go to draft
+            adb shell input swipe 540 1500 540 500 250
+            sleep 1
+            tap_text "GO!" || true
+            sleep 2
+            adb shell input swipe 540 1500 540 500 250
+            sleep 1
+            tap_text "GO!" || true
+            sleep 4
+            adb exec-out screencap -p > shots/05-draft.png
+
+            # spin and open player sheet
+            tap_text "SPIN" || true
+            sleep 5
+            adb exec-out screencap -p > shots/06-draft-sheet.png
+
+            # back home, choose auction mode, start auction
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 924 1728
+            sleep 2
+            tap_text "AUCTION" || true
+            sleep 1
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input tap 540 1710
+            sleep 3
+            adb exec-out screencap -p > shots/07-auction-setup.png
+            tap_text "START AUCTION" || true
+            sleep 4
+            adb exec-out screencap -p > shots/08-auction-live.png
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: shots/
+          if-no-files-found: warn
